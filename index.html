@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptual Physics 12e | Student Study Guide</title>
+    <meta name="description" content="Chapter summaries and review for Paul Hewitt's Conceptual Physics 12th Edition.">
+    
+    <!-- Fonts: Inter for high readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for UI elements -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- LAYOUT --- */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            font-size: 0.875rem;
+            width: 240px;
+            transition: all 0.2s;
+            background: var(--bg-body);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            width: 300px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR (Navigation) --- */
+        aside {
+            width: 320px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .unit-header {
+            padding: 1rem 1.5rem 0.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .chapter-list {
+            list-style: none;
+            padding: 0.5rem;
+        }
+
+        .chapter-item {
+            padding: 0.75rem 1rem;
+            margin-bottom: 2px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: all 0.15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-item:hover {
+            background: rgba(0,0,0,0.03);
+            color: var(--text-main);
+        }
+
+        .chapter-item.active {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .check-icon {
+            opacity: 0;
+            color: var(--success);
+        }
+        
+        .chapter-item.completed .check-icon {
+            opacity: 1;
+        }
+
+        /* --- CONTENT AREA --- */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            background: var(--bg-body);
+            scroll-behavior: smooth;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .welcome-state {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-muted);
+        }
+        
+        .welcome-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--border);
+        }
+
+        /* --- SUMMARY CARD STYLES --- */
+        .summary-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        h2.chapter-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: var(--text-main);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .section-heading i {
+            color: var(--primary);
+        }
+
+        .content-block p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .key-concept-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .key-concept-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .key-concept-title {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--text-main);
+        }
+        
+        .key-concept-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .formula-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+            border: 1px solid #334155;
+            position: relative;
+        }
+        
+        .formula-label {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #f59e0b;
+            color: black;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .review-section {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .review-title {
+            color: #92400e;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-bar {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .btn-outline:hover { border-color: var(--secondary); color: var(--text-main); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            aside { 
+                width: 100%; 
+                height: auto; 
+                max-height: 200px; /* Collapsible in real app, simplified here */
+                display: none; /* Hide sidebar on mobile for simplicity in this demo, usually would use a hamburger menu */
+            }
+            aside.mobile-visible {
+                display: flex;
+                position: absolute;
+                top: 70px;
+                bottom: 0;
+                z-index: 20;
+                width: 100%;
+                max-height: none;
+            }
+            .search-input { width: 150px; }
+            .search-input:focus { width: 200px; }
+            
+            /* Mobile Nav Toggle */
+            .mobile-toggle {
+                display: block;
+                margin-right: 1rem;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-toggle { display: none; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area">
+            <div class="mobile-toggle" onclick="toggleSidebar()"><i class="ph ph-list"></i></div>
+            <div class="logo-icon"><i class="ph ph-atom"></i></div>
+            <div>
+                <h1>Conceptual Physics</h1>
+                <div style="font-size: 0.75rem; color: var(--secondary);">Student Review Guide | 12th Ed.</div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search topics..." onkeyup="filterChapters()">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar">
+            <!-- Sidebar content injected by JS -->
+        </aside>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <div class="welcome-state">
+                <i class="ph ph-book-open-text"></i>
+                <h2>Select a Chapter to Begin</h2>
+                <p>Choose a topic from the sidebar to view summaries, formulas, and key concepts.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA SOURCE ---
+        // Organizes the Hewitt 12e content into logical units and chapters
+        const curriculum = [
+            {
+                unit: "I. Mechanics",
+                chapters: [
+                    {
+                        id: 1,
+                        title: "About Science",
+                        subtitle: "The Scientific Method & Measurements",
+                        concepts: [
+                            { title: "Scientific Method", text: "A systematic approach involving observation, hypothesis, prediction, experimentation, and conclusion. A hypothesis must be testable." },
+                            { title: "Fact vs. Theory", text: "A fact is an agreed-upon observation. A theory is a synthesis of a large body of information that encompasses well-tested and verified hypotheses." },
+                            { title: "Scientific Attitude", text: "The willingness to admit error. If a scientist finds evidence that contradicts a hypothesis, the hypothesis must be abandoned or modified." }
+                        ],
+                        review: "Why is physics considered the 'basic science'?"
+                    },
+                    {
+                        id: 2,
+                        title: "Newton's First Law",
+                        subtitle: "The Law of Inertia",
+                        concepts: [
+                            { title: "Inertia", text: "The property of things to resist changes in motion. Mass is a measure of inertia." },
+                            { title: "Equilibrium Rule", text: "For any object or system of objects in equilibrium, the sum of the forces acting equals zero." },
+                            { title: "Support Force", text: "Also known as Normal Force. The upward force that balances the weight of an object on a surface." }
+                        ],
+                        formulas: [
+                            { name: "Equilibrium Rule", eq: "ΣF = 0" }
+                        ],
+                        review: "If you are in a smooth-riding bus that is moving at constant velocity and you flip a coin, why does it land in your hand?"
+                    },
+                    {
+                        id: 3,
+                        title: "Linear Motion",
+                        subtitle: "Speed, Velocity, and Acceleration",
+                        concepts: [
+                            { title: "Speed vs. Velocity", text: "Speed is how fast (scalar). Velocity is how fast and in what direction (vector)." },
+                            { title: "Acceleration", text: "The rate at which velocity changes with time. It applies to changes in speed AND/OR direction." },
+                            { title: "Free Fall", text: "Motion under the influence of gravity only. On Earth, g ≈ 10 m/s²." }
+                        ],
+                        formulas: [
+                            { name: "Speed", eq: "Speed = Distance / Time" },
+                            { name: "Acceleration", eq: "a = Δv / t" },
+                            { name: "Free Fall Distance", eq: "d = ½gt²" }
+                        ],
+                        review: "What is the acceleration of a car that moves at a steady velocity of 100 km/h?"
+                    },
+                    {
+                        id: 4,
+                        title: "Newton's Second Law",
+                        subtitle: "Force and Acceleration",
+                        concepts: [
+                            { title: "The Law", text: "Acceleration is directly proportional to net force and inversely proportional to mass." },
+                            { title: "Friction", text: "A force that opposes motion, dependent on the materials in contact and the normal force, not speed or surface area." },
+                            { title: "Terminal Speed", text: "The speed at which air resistance balances weight, resulting in zero acceleration." }
+                        ],
+                        formulas: [
+                            { name: "Newton's 2nd Law", eq: "a = Fnet / m" },
+                            { name: "Weight", eq: "W = mg" }
+                        ],
+                        review: "If the mass of a sliding block is tripled while a constant net force is applied, by how much does the acceleration change?"
+                    },
+                    {
+                        id: 5,
+                        title: "Newton's Third Law",
+                        subtitle: "Action and Reaction",
+                        concepts: [
+                            { title: "Interaction", text: "Forces always occur in pairs. You cannot touch without being touched." },
+                            { title: "The Law", text: "Whenever one object exerts a force on a second object, the second object exerts an equal and opposite force on the first." },
+                            { title: "Systems", text: "Action/Reaction forces do not cancel if they act on different objects. They only cancel if we consider the 'system' including both objects." }
+                        ],
+                        review: "Since action and reaction are equal and opposite, why don't they always cancel out?"
+                    },
+                    {
+                        id: 6,
+                        title: "Momentum",
+                        subtitle: "Inertia in Motion",
+                        concepts: [
+                            { title: "Impulse", text: "The product of force and time interval. Impulse equals change in momentum." },
+                            { title: "Conservation of Momentum", text: "In the absence of an external force, the momentum of a system remains unchanged." },
+                            { title: "Collisions", text: "Elastic collisions (bounce without heat/deformation) and Inelastic collisions (stick together/heat generated) both conserve momentum." }
+                        ],
+                        formulas: [
+                            { name: "Momentum", eq: "p = mv" },
+                            { name: "Impulse-Momentum", eq: "Ft = Δ(mv)" }
+                        ],
+                        review: "Why is it advantageous to roll with the punch in boxing?"
+                    },
+                    {
+                        id: 7,
+                        title: "Energy",
+                        subtitle: "Work and Power",
+                        concepts: [
+                            { title: "Work", text: "The product of force and distance moved in the direction of the force." },
+                            { title: "Potential Energy (PE)", text: "Stored energy due to position (e.g., gravitational PE)." },
+                            { title: "Kinetic Energy (KE)", text: "Energy of motion. Depends on mass and speed squared." },
+                            { title: "Conservation of Energy", text: "Energy cannot be created or destroyed; it may be transformed from one form into another, but the total amount never changes." }
+                        ],
+                        formulas: [
+                            { name: "Work", eq: "W = Fd" },
+                            { name: "Gravitational PE", eq: "PE = mgh" },
+                            { name: "Kinetic Energy", eq: "KE = ½mv²" }
+                        ],
+                        review: "If you push a crate twice as far with the same force, how much more work do you do?"
+                    }
+                ]
+            },
+            {
+                unit: "II. Properties of Matter",
+                chapters: [
+                    {
+                        id: 11,
+                        title: "Atomic Nature of Matter",
+                        subtitle: "Atoms and Molecules",
+                        concepts: [
+                            { title: "Atoms", text: "Ancient, small, numerous, and in constant motion." },
+                            { title: "Structure", text: "Nucleus (Protons/Neutrons) surrounded by Electrons. Most of the volume is empty space." },
+                            { title: "Elements vs Compounds", text: "Elements are one type of atom. Compounds are atoms chemically bonded." }
+                        ],
+                        review: "Which is older: the atoms in the body of an elderly person or the atoms in the body of a baby?"
+                    },
+                    {
+                        id: 12,
+                        title: "Solids",
+                        subtitle: "Crystal Structure and Density",
+                        concepts: [
+                            { title: "Density", text: "Measure of compactness. Mass per unit volume." },
+                            { title: "Elasticity", text: "Ability of a material to return to its original shape after deformation (Hooke's Law)." },
+                            { title: "Scaling", text: "As size increases, volume grows much faster than surface area." }
+                        ],
+                        formulas: [
+                            { name: "Density", eq: "Density = Mass / Volume" }
+                        ],
+                        review: "Why does a loaf of bread float on water while a slice of the same bread also floats?"
+                    },
+                    {
+                        id: 13,
+                        title: "Liquids",
+                        subtitle: "Pressure and Buoyancy",
+                        concepts: [
+                            { title: "Liquid Pressure", text: "Depends on depth and liquid density, not the shape of the container." },
+                            { title: "Archimedes' Principle", text: "An immersed body is buoyed up by a force equal to the weight of the fluid it displaces." },
+                            { title: "Flotation", text: "A floating object displaces a weight of fluid equal to its own weight." }
+                        ],
+                        formulas: [
+                            { name: "Liquid Pressure", eq: "P = weight density × depth" }
+                        ],
+                        review: "Why does a ship float even though it is made of steel, which is denser than water?"
+                    }
+                ]
+            },
+            {
+                unit: "III. Heat",
+                chapters: [
+                    {
+                        id: 15,
+                        title: "Temperature & Heat",
+                        subtitle: "Thermal Energy",
+                        concepts: [
+                            { title: "Temperature", text: "Measure of the average translational kinetic energy per molecule." },
+                            { title: "Heat", text: "Energy that flows from a substance of higher temperature to one of lower temperature." },
+                            { title: "Specific Heat Capacity", text: "The quantity of heat required to change the temperature of a unit mass of the substance by 1 degree." }
+                        ],
+                        formulas: [
+                            { name: "Heat Transfer", eq: "Q = mcΔT" }
+                        ],
+                        review: "Why does a hot water bottle stay hot longer than a metal flask?"
+                    },
+                    {
+                        id: 16,
+                        title: "Heat Transfer",
+                        subtitle: "Conduction, Convection, Radiation",
+                        concepts: [
+                            { title: "Conduction", text: "Transfer of heat by electron and molecular collisions (solids)." },
+                            { title: "Convection", text: "Transfer of heat by bulk motion of fluid currents (liquids/gases)." },
+                            { title: "Radiation", text: "Transfer of energy via electromagnetic waves. Good absorbers are good emitters." }
+                        ],
+                        review: "Why are materials like wood, fur, and feathers good insulators?"
+                    }
+                ]
+            },
+            {
+                unit: "IV. Sound",
+                chapters: [
+                    {
+                        id: 19,
+                        title: "Vibrations & Waves",
+                        subtitle: "Oscillatory Motion",
+                        concepts: [
+                            { title: "Wave Description", text: "Period (time for one cycle), Frequency (cycles per second), Amplitude (displacement), Wavelength (distance per cycle)." },
+                            { title: "Transverse vs Longitudinal", text: "Transverse: medium moves perpendicular to wave (light). Longitudinal: medium moves parallel to wave (sound)." },
+                            { title: "Doppler Effect", text: "Change in frequency due to motion of the source or receiver." }
+                        ],
+                        formulas: [
+                            { name: "Wave Speed", eq: "v = fλ (freq × wavelength)" },
+                            { name: "Frequency/Period", eq: "f = 1/T" }
+                        ],
+                        review: "If the frequency of a wave doubles, what happens to its period?"
+                    }
+                ]
+            },
+            {
+                unit: "V. Electricity & Magnetism",
+                chapters: [
+                    {
+                        id: 22,
+                        title: "Electrostatics",
+                        subtitle: "Electric Charge and Field",
+                        concepts: [
+                            { title: "Coulomb's Law", text: "Force between charges is proportional to product of charges and inversely proportional to square of distance." },
+                            { title: "Conservation of Charge", text: "Electrons are neither created nor destroyed, only transferred." },
+                            { title: "Electric Field", text: "The 'aura' surrounding charges. Direction is defined by force on a positive test charge." }
+                        ],
+                        formulas: [
+                            { name: "Coulomb's Law", eq: "F = k (q1q2 / d²)" }
+                        ],
+                        review: "What happens to the electrical force between two charged objects if you double the distance between them?"
+                    },
+                    {
+                        id: 23,
+                        title: "Electric Current",
+                        subtitle: "Flow of Charge",
+                        concepts: [
+                            { title: "Ohm's Law", text: "Current is directly proportional to voltage and inversely proportional to resistance." },
+                            { title: "DC vs AC", text: "Direct Current (one way) vs Alternating Current (back and forth)." },
+                            { title: "Circuits", text: "Series: One path, current same. Parallel: Multiple paths, voltage same." }
+                        ],
+                        formulas: [
+                            { name: "Ohm's Law", eq: "I = V / R" },
+                            { name: "Electric Power", eq: "P = IV" }
+                        ],
+                        review: "Why are household appliances connected in parallel rather than in series?"
+                    }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let currentChapterId = null;
+        let readChapters = JSON.parse(localStorage.getItem('hewitt_read_chapters')) || [];
+
+        // --- DOM ELEMENTS ---
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const searchInput = document.getElementById('searchInput');
+
+        // --- INITIALIZATION ---
+        function init() {
+            renderSidebar();
+        }
+
+        // --- RENDER SIDEBAR ---
+        function renderSidebar(filterText = '') {
+            sidebar.innerHTML = '';
+            
+            curriculum.forEach(unit => {
+                // Filter logic
+                const matchingChapters = unit.chapters.filter(ch => 
+                    ch.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                    ch.subtitle.toLowerCase().includes(filterText.toLowerCase())
+                );
+
+                if (matchingChapters.length > 0) {
+                    const unitHeader = document.createElement('div');
+                    unitHeader.className = 'unit-header';
+                    unitHeader.textContent = unit.unit;
+                    sidebar.appendChild(unitHeader);
+
+                    const list = document.createElement('ul');
+                    list.className = 'chapter-list';
+
+                    matchingChapters.forEach(chapter => {
+                        const li = document.createElement('li');
+                        const isRead = readChapters.includes(chapter.id);
+                        const isActive = currentChapterId === chapter.id;
+
+                        li.className = `chapter-item ${isRead ? 'completed' : ''} ${isActive ? 'active' : ''}`;
+                        li.onclick = () => loadChapter(chapter.id);
+                        li.innerHTML = `
+                            <span>${chapter.id}. ${chapter.title}</span>
+                            <i class="ph-bold ph-check check-icon"></i>
+                        `;
+                        list.appendChild(li);
+                    });
+                    sidebar.appendChild(list);
+                }
+            });
+        }
+
+        // --- LOAD CONTENT ---
+        function loadChapter(id) {
+            currentChapterId = id;
+            
+            // Find chapter data
+            let chapterData = null;
+            let unitName = "";
+            for (const unit of curriculum) {
+                const found = unit.chapters.find(c => c.id === id);
+                if (found) {
+                    chapterData = found;
+                    unitName = unit.unit;
+                    break;
+                }
+            }
+
+            if (!chapterData) return;
+
+            // Re-render sidebar to update active state
+            renderSidebar(searchInput.value);
+
+            // Build Main Content
+            const conceptsHTML = chapterData.concepts.map(c => `
+                <li class="key-concept-item">
+                    <span class="key-concept-title">${c.title}</span>
+                    <span class="key-concept-text">${c.text}</span>
+                </li>
+            `).join('');
+
+            const formulasHTML = chapterData.formulas ? chapterData.formulas.map(f => `
+                <div class="formula-box">
+                    <span class="formula-label">${f.name}</span>
+                    ${f.eq}
+                </div>
+            `).join('') : '';
+
+            const isRead = readChapters.includes(id);
+
+            const html = `
+                <div class="content-wrapper">
+                    <div class="summary-card">
+                        <span class="chapter-badge">${unitName}</span>
+                        <h2 class="chapter-title">Chapter ${chapterData.id}: ${chapterData.title}</h2>
+                        <div class="chapter-subtitle">${chapterData.subtitle}</div>
+                        
+                        <div class="section-heading"><i class="ph-duotone ph-lightbulb"></i> Key Concepts</div>
+                        <ul class="key-concept-list">
+                            ${conceptsHTML}
+                        </ul>
+
+                        ${formulasHTML ? `
+                            <div class="section-heading"><i class="ph-duotone ph-function"></i> Important Equations</div>
+                            ${formulasHTML}
+                        ` : ''}
+
+                        <div class="review-section">
+                            <div class="review-title"><i class="ph-bold ph-question"></i> Check Your Understanding</div>
+                            <p style="font-style:italic; color: #78350f;">"${chapterData.review}"</p>
+                        </div>
+
+                        <div class="action-bar">
+                            <button class="btn ${isRead ? 'btn-outline' : 'btn-primary'}" onclick="toggleReadStatus(${chapterData.id})">
+                                <i class="ph-bold ${isRead ? 'ph-arrow-counter-clockwise' : 'ph-check-circle'}"></i>
+                                ${isRead ? 'Mark as Unread' : 'Mark as Complete'}
+                            </button>
+                            
+                            <div style="font-size: 0.9rem; color: var(--secondary);">
+                                <i class="ph ph-book-bookmark"></i> Conceptual Physics 12e
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            mainContent.innerHTML = html;
+            mainContent.scrollTop = 0;
+            
+            // Close mobile sidebar if open
+            if(window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('mobile-visible');
+            }
+        }
+
+        // --- ACTIONS ---
+        function toggleReadStatus(id) {
+            if (readChapters.includes(id)) {
+                readChapters = readChapters.filter(c => c !== id);
+            } else {
+                readChapters.push(id);
+            }
+            localStorage.setItem('hewitt_read_chapters', JSON.stringify(readChapters));
+            loadChapter(id); // Reload to update button state
+        }
+
+        function filterChapters() {
+            renderSidebar(searchInput.value);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('mobile-visible');
+        }
+
+        // Start
+        init();
+
+    </script>
+</body>
+</html>
